@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIGHTTIDE prototype</title>
+<style>html,body{color:#e6e9ef;background:#0b1220;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}canvas{width:100vw;height:100vh;display:block}#menu{z-index:10;background:#080c16eb;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}#menu .card{width:min(420px,90vw)}h1{letter-spacing:.3em;margin:0 0 4px;font-weight:600}.sub{color:#8b95a7;margin-bottom:24px}input,button{font:inherit;color:inherit;box-sizing:border-box;background:#121a2b;border:1px solid #2f3a4f;border-radius:8px;width:100%;margin-bottom:10px;padding:12px 14px}button{color:#111;cursor:pointer;background:#ff9d3c;border:0;font-weight:700}button.alt{color:#e6e9ef;background:#1c2740;border:1px solid #2f3a4f}.row{gap:10px;display:flex}.row>*{flex:1}#err{color:#ff7a6b;min-height:1.2em}#hud{z-index:5;text-shadow:0 1px 2px #000;pointer-events:none;font-size:14px;position:fixed;bottom:16px;left:16px}#stam{background:#1c2740;border-radius:4px;width:180px;height:8px;margin-top:6px;overflow:hidden}#stam>div{background:#6fd36f;width:100%;height:100%}#top{z-index:5;text-shadow:0 1px 2px #000;pointer-events:none;justify-content:space-between;font-size:14px;display:flex;position:fixed;top:12px;left:16px;right:16px}#code{letter-spacing:.15em;font-weight:700}#roster div{text-align:right}#hint{z-index:5;color:#8b95a7;text-align:right;pointer-events:none;font-size:12px;position:fixed;bottom:16px;right:16px}</style>
+  <script type="module" crossorigin src="./assets/index-B2JkcqaC.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top" hidden><div>Night code <span id="code"></span><br><span id="status"></span></div><div id="roster"></div></div>
+<div id="hud" hidden><div id="mode">jog</div><div id="stam"><div></div></div></div>
+<div id="hint" hidden>Click to look · WASD move · Shift sprint · C crouch · Alt walk · Esc free the mouse</div>
+<div id="menu"><div class="card">
+  <h1>NIGHTTIDE</h1><div class="sub">Prototype · milestone 1</div>
+  <input id="name" placeholder="Your name" maxlength="16">
+  <button id="host">Host a night</button>
+  <div class="row"><input id="join-code" placeholder="Night code" maxlength="6" style="text-transform:uppercase"><button id="join" class="alt">Join</button></div>
+  <div id="err"></div>
+</div></div>
+</body>
+</html>
