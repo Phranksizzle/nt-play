@@ -4403,13 +4403,13 @@ attribute vec3 glow; attribute float kind; varying vec3 vGlow; varying vec3 vRes
 vGlow = glow; vRest = position; vKind = kind;`),e.fragmentShader=e.fragmentShader.replace(`#include <common>`,`#include <common>
       varying vec3 vGlow; varying vec3 vRest; varying float vKind;
       uniform float uSeed, uGrime, uBlood; uniform vec2 uMarks; uniform vec3 uUp, uFr; uniform vec4 uBox;
-      float dh(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+      float dh(vec3 p){ p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }   // no sin(): big arguments lose their precision on some GPUs
       float dn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(mix(dh(i), dh(i + vec3(1,0,0)), f.x), mix(dh(i + vec3(0,1,0)), dh(i + vec3(1,1,0)), f.x), f.y), mix(mix(dh(i + vec3(0,0,1)), dh(i + vec3(1,0,1)), f.x), mix(dh(i + vec3(0,1,1)), dh(i + vec3(1,1,1)), f.x), f.y), f.z); }`).replace(`#include <color_fragment>`,`#include <color_fragment>
       float dWet = 0.0;
       if (uGrime > 0.0) {
         float E = uBox.y, yN = (dot(vRest, uUp) - uBox.x) / E, fd = dot(vRest, uFr) - uBox.w, sd = abs(dot(vRest, cross(uUp, uFr)) - uBox.z) / E;
-        vec3 q = vRest * (6.5 / E) + uSeed * 3.17;
+        vec3 q = vRest * (6.5 / E) + vec3(uSeed * 0.37, uSeed * 0.11, uSeed * 0.23);
         float n1 = dn(q), n2 = dn(q * 2.7 + 9.0), n3 = dn(q * 8.0 + 3.0), n4 = dn(q * 19.0);
         float cloth = step(0.5, vKind) * step(vKind, 1.5), skin = step(1.5, vKind) * step(vKind, 2.5), lum = dot(diffuseColor.rgb, vec3(0.3, 0.5, 0.2));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum), cloth * (0.18 + 0.22 * n1) * uGrime);                                                   // washed out
@@ -4421,7 +4421,7 @@ vGlow = glow; vRest = position; vKind = kind;`),e.fragmentShader=e.fragmentShade
         float mud = clamp((0.52 - yN) * 2.3, 0.0, 1.0) * (0.3 + 0.7 * smoothstep(0.25, 0.7, n1 + 0.3 * (n3 - 0.5)));
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.07, 0.056, 0.04), mud * 0.9 * uGrime * (cloth + skin * 0.7));
         // Blood: splashes down the front with runs below them, hands to the wrist, round the mouth.
-        float thr = mix(0.86, 0.5, uBlood), up = dot(vRest, uUp) / E;
+        float thr = mix(0.92, 0.6, clamp(uBlood, 0.0, 1.0)), up = dot(vRest, uUp) / E;
         float bl = smoothstep(thr, thr + 0.03, dn(q * 1.15 + 31.0) + 0.2 * (n3 - 0.5)) * smoothstep(-0.02, 0.02, fd / E) * smoothstep(0.3, 0.42, yN);
         float run = smoothstep(thr + 0.05, thr + 0.09, dn(vec3(dot(q, cross(uUp, uFr)) * 5.0, up * 9.0, uSeed)) * 0.6 + dn(q * 1.15 + 31.0 + uUp * 0.9) * 0.55) * smoothstep(-0.02, 0.02, fd / E) * smoothstep(0.3, 0.42, yN);
         bl = max(bl, run * 0.8);
