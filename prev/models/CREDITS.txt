@@ -1,0 +1,4 @@
+Character and vehicle models in this folder are public domain (CC0 1.0), see CC0-1.0.txt.
+- adventurer.glb, worker.glb: Quaternius (https://quaternius.com)
+- sedan, taxi, suv, police_car, van, delivery_van, ambulance, truck, firetruck: Kenney Car Kit (https://kenney.nl/assets/car-kit)
+Optimised copies taken from the npm package @netforge/asset-library-files 0.2.0.
