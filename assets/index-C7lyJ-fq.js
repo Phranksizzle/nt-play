@@ -4367,7 +4367,8 @@ void main(){ if(vP.y<uClip) discard; vec4 t=texture(uSigns,vU);
 in float aReg; in vec4 aBi, aBw; in float iRow; in vec4 iA, iB, iC; uniform highp sampler2D uBones; uniform mat4 uVP;
 out vec3 vP, vN, vL; flat out vec4 vA, vB, vX; flat out float vReg;
 mat4x3 bone(float b, int r){ int x=int(b+.5)*3; vec4 a=texelFetch(uBones,ivec2(x,r),0), c=texelFetch(uBones,ivec2(x+1,r),0), d=texelFetch(uBones,ivec2(x+2,r),0); return mat4x3(a.x,c.x,d.x,a.y,c.y,d.y,a.z,c.z,d.z,a.w,c.w,d.w); }
-void main(){ int r=int(iRow+.5); mat4x3 m=bone(aBi.x,r)*aBw.x; if(aBw.y>.004) m+=bone(aBi.y,r)*aBw.y; if(aBw.z>.004) m+=bone(aBi.z,r)*aBw.z; if(aBw.w>.004) m+=bone(aBi.w,r)*aBw.w;
+// Stored weights only nearly add up to 1. Bones hold world positions, so without this bodies tear apart far from the origin.
+void main(){ int r=int(iRow+.5); vec4 w=aBw*step(.0045,aBw); w/=dot(w,vec4(1.)); mat4x3 m=bone(aBi.x,r)*w.x; if(w.y>.004) m+=bone(aBi.y,r)*w.y; if(w.z>.004) m+=bone(aBi.z,r)*w.z; if(w.w>.004) m+=bone(aBi.w,r)*w.w;
   vP=m*vec4(position,1.); vN=mat3(m[0],m[1],m[2])*normal; vL=position; vA=iA; vB=iB; vX=iC; vReg=aReg; gl_Position=uVP*vec4(vP,1.); }`,T7=g7+`
 in vec3 vP, vN, vL; flat in float vReg; flat in vec4 vA, vB, vX; out vec4 o; uniform float uClip;
 // vA: top colour, dead; vB: trouser colour, seed; vX: flash, blood, dissolve, eyes
