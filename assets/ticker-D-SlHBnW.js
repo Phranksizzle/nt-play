@@ -1,0 +1,1 @@
+function e(e,t){let n=`let t=setInterval(()=>postMessage(0), ${1e3/e});`,r=new Worker(URL.createObjectURL(new Blob([n],{type:`text/javascript`})));return r.onmessage=t,()=>r.terminate()}export{e as startTicker};
